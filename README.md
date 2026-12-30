@@ -17,6 +17,6 @@ myst start
 
 ## Put it online
 
-The first time, open **Settings**, then **Pages**, and set the source to **GitHub Actions**. Then open **Actions**, choose **Put the site online**, and run it.
+The site updates by itself after every change to `main`. To follow a run, or to start one by hand, open **Actions** and choose **Put the site online**.
 
 Quizzes, exams, answers and student names do not belong here. Old versions stay in the history even after a file is deleted.

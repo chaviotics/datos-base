@@ -1,5 +1,7 @@
 name: Put the site online
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
