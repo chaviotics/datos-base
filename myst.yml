@@ -1,0 +1,14 @@
+version: 1
+project:
+  title: Datos Base
+  description: Database notes and interactive visualizers
+  toc:
+    - file: index.md
+site:
+  template: book-theme
+  title: Datos Base
+  options:
+    logo_text: Datos Base
+    folders: true
+    style: custom.css
+    favicon: favicon.svg

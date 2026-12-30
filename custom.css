@@ -1,0 +1,18 @@
+/* The design: Arial text, maroon table header, gray borders and row numbers. */
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:wght@500;700&display=swap");
+html { color-scheme: light; } html.dark { color-scheme: dark; }
+body, article { font-family: Arial, Helvetica, sans-serif; }
+article h1, article h2, article h3 { font-family: "Google Sans", Arial, Helvetica, sans-serif; }
+article code { font-family: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace; color: inherit !important; }
+article table { font-variant-numeric: tabular-nums; border-collapse: collapse; }
+article table th { background: #631020; color: #fff; }
+article table th, article table td { border: 1px solid #9e9e9e; padding: 6px 12px; }
+/* The sample tables get row numbers, so that anyone can say "look at row 3". */
+.myst-tab-item-text table { counter-reset: row -1; }
+.myst-tab-item-text tr { counter-increment: row; }
+.myst-tab-item-text tr::before { content: counter(row); display: table-cell; border: 1px solid #9e9e9e; padding: 6px 10px; text-align: right; vertical-align: middle; color: #666; }
+.myst-tab-item-text tr:first-child::before { content: ""; background: #631020; }
+.dark .myst-tab-item-text tr::before { color: #b5b5b5; }
+.myst-tab-item-text td, .myst-tab-item-text th { padding: 6px 8px; }
+/* The hidden link sign after a heading must not widen the page on a phone. */
+@media (max-width: 640px) { article :is(h1, h2, h3) { overflow-x: clip; } }
