@@ -372,7 +372,9 @@ function draw(){
  const bs=ks=>`<div class="row">${ks.map(k=>`<button type="button" id="j-${k}" data-j="${k}" aria-pressed="${k===cur}">${mini(k)}<span class="long">${J[k].b}</span><span class="short">${J[k].t}</span></button>`).join('')}</div>`;
  $('joins').innerHTML=bs(FOUR)+(A?'<p>Or keep only the rows with no match</p>'+bs(['noorg','nomem']):'');
  v==='all'?drawAll():drawSteps();fresh=null}
-function act(f,to){const id=document.activeElement?.id;f();draw();const e=$(to||id)||(id&&$('next'));if(id&&e&&document.activeElement!==e)e.focus({preventScroll:true})}
+let touch=false;addEventListener('pointerdown',e=>{touch=e.pointerType==='touch'},true);addEventListener('keydown',()=>{touch=false},true);
+function act(f,to){const id=document.activeElement?.id;f();draw();const e=$(to||id)||(id&&$('next'));if(touch&&e?.tagName==='SELECT')return;   // on an iPhone, focus on a drop box opens it again
+ if(id&&e&&document.activeElement!==e)e.focus({preventScroll:true})}
 $('joins').onclick=e=>{const b=e.target.closest('button');if(b)act(()=>{if(view()==='all'){st.q=b.dataset.j;st.pick=null}else start(b.dataset.j)})};
 $('ask').onclick=e=>{const b=e.target.closest('button');if(!b)return;const first=st.i===0;act(b.id==='next'?next:b.id==='change'?()=>start(st.join):back);if(small()&&(first||st.i===0))$(st.i?'ask':'pick').scrollIntoView({block:'start'})};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)act(()=>{tab=b.dataset.t})};
