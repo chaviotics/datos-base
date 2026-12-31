@@ -6,36 +6,52 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@700&family=Roboto+Mono:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light;--maroon:#631020;--bright:#FFB81C;--gold:#FFD966;--green:#14663B;--ink:#1C1C1C;--mute:#5F5F5F;--line:#9E9E9E;--light:#F3F3F3;--t:clamp(16px,1.75vw,24px)}
+:root{color-scheme:light;--maroon:#631020;--bright:#FFB81C;--gold:#FFD966;--green:#14663B;--ink:#1C1C1C;--mute:#5C5557;--line:#9E9E9E;--light:#F3F3F3;--page:#EFEBEC;--frame:#B9AEB0;--t:clamp(16px,1.4vw,20px)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:var(--t)/1.45 Arial,Arimo,sans-serif;overflow-x:clip}
-h1,h2{font-family:'Google Sans',Arial,sans-serif;font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+body{margin:0;background:var(--page);color:var(--ink);font:var(--t)/1.45 Arial,Arimo,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Google Sans',Arial,sans-serif;font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
 p{margin:0}
-.wrap{max-width:1320px;margin:auto;padding-inline:max(16px,2.4vw)}
-.strip{height:14px;background:linear-gradient(var(--maroon) 0 9px,var(--bright) 9px)}
+.wrap{max-width:1480px;margin:auto;padding-inline:max(16px,2vw)}
 header{background:var(--maroon);color:#fff}
-header .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;padding-block:14px}
-h1{color:var(--bright);font-size:clamp(26px,2.6vw,36px);margin-right:auto}
-header img{width:52px;height:52px;flex:none}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-block:8px}
+h1{color:var(--bright);font-size:clamp(26px,2.4vw,34px);margin-right:auto}
+header img{width:48px;height:48px;flex:none}
 nav{display:flex;flex-wrap:wrap;gap:8px}
-nav a{display:flex;align-items:center;min-height:44px;padding:6px 16px;border:2px solid #fff;border-radius:6px;color:#fff;text-decoration:none;font-weight:700;font-size:clamp(16px,1.4vw,18px)}
+nav a{display:flex;align-items:center;min-height:44px;padding:6px 16px;border:2px solid #fff;border-radius:6px;color:#fff;text-decoration:none;font-weight:700;font-size:clamp(16px,1.3vw,18px)}
 nav a[aria-current]{background:#fff;color:var(--maroon)}
 button,input,select{font:inherit;color:inherit}
-button{min-height:48px;padding:6px 18px;border:2px solid var(--maroon);border-radius:6px;background:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+button{min-height:44px;padding:4px 16px;border:2px solid var(--maroon);border-radius:6px;background:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
 button[aria-pressed=true],button.go{background:var(--maroon);color:#fff}
-button:active:not(:disabled){transform:translateY(1px)}
-button:disabled{border-color:var(--line);color:var(--mute);cursor:default}
-@media(hover:hover){button:hover:not(:disabled):not(.go):not([aria-pressed=true]){background:var(--light)}}
+button:active{transform:translateY(1px)}
+@media(hover:hover){button:hover:not(.go):not([aria-pressed=true]){background:var(--light)}}
 :focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 header :focus-visible{outline-color:var(--bright)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-#joins{padding-block:20px 22px;font-size:clamp(16px,1.6vw,20px)}
-#steps{display:grid;gap:28px clamp(28px,4vw,64px);padding-bottom:36px}
-#steps h2{font-size:clamp(26px,2.7vw,38px);margin:6px 0 12px}
-#panel .row{margin-top:24px}
-.count{color:var(--mute)}
-.say{max-width:34em}
-.diag{position:relative;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:start;max-width:760px}
+code{font:.94em 'Roboto Mono',Consolas,monospace;background:var(--light);padding:1px 4px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mute{color:var(--mute)}
+
+/* frames: the top one is where you choose, the three below always show tables, circles and result in that order */
+#small{display:none;padding-top:14px}
+#board{display:grid;gap:14px;padding-block:14px 32px}
+.panel{background:#fff;border:1.5px solid var(--frame);border-radius:8px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;min-height:52px;padding:3px 18px;border-bottom:1.5px solid var(--frame)}
+.ph button{min-height:44px;padding-inline:12px;font-size:16px}
+h2{font-size:clamp(19px,1.6vw,23px)}
+.pb{padding:12px 18px 16px}
+.help{margin-top:14px;color:var(--mute);font-size:max(16px,.9em)}
+#pick{padding:12px 18px 16px;border-bottom:1.5px solid var(--frame)}
+#pick p{margin:10px 0 6px;color:var(--mute);font-size:max(16px,.9em)}
+#pick h2{margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#ask{display:grid;gap:16px 28px;align-items:center;padding:16px 22px}
+#ask h2{font-size:clamp(25px,2.4vw,36px);margin:4px 0 8px}
+#ask .say{max-width:34em}
+#guess{width:80px;min-height:44px;padding:4px 10px;border:2px solid var(--maroon);border-radius:6px;text-align:center}
+#toall{color:var(--maroon);font-weight:700;padding:10px 0}
+#query{padding:12px 18px 16px}
+pre{margin:8px 0 0;font:clamp(15px,1.25vw,18px)/1.45 'Roboto Mono',Consolas,monospace;background:#1E1E1E;color:#D4D4D4;border-radius:4px;padding:8px 16px;overflow-x:auto;min-height:calc(7.25em + 16px)}
+pre b{color:#569CD6}
+
+.diag{position:relative;display:grid;grid-template-columns:auto auto;justify-content:space-between;align-items:start;max-width:640px}
 .diag svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .diag path{fill:none;stroke:var(--line);stroke-width:2.5}
 .diag marker path{stroke:none;fill:var(--line)}.diag marker[id$=maroon] path{fill:var(--maroon)}
@@ -44,68 +60,69 @@ header :focus-visible{outline-color:var(--bright)}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .name{font-weight:700;color:var(--maroon);margin-bottom:6px}
 table{border-collapse:collapse}
-th,td{border:1px solid var(--line);text-align:left;padding:0 clamp(6px,.9vw,14px);height:clamp(40px,3.7vw,50px)}
+th,td{border:1px solid var(--line);text-align:left;padding:0 clamp(6px,.8vw,12px);height:44px}
+#res th,#res td{height:40px}
 th{background:var(--maroon);color:#fff}
 .c{text-align:center;font-variant-numeric:tabular-nums}
 tr.on td{background:var(--gold)}
 tr.out td{color:var(--mute);text-decoration:line-through}
-tr.out td.nul,tr.out select{text-decoration:none}
+tr.out td.nul,tr.out select,tr.out td.n{text-decoration:none}
 .nul{font-style:italic}
-tr.out td.n{text-decoration:none}
-.diag .n{width:clamp(24px,2.7vw,38px)}
-td.n,th.n{padding:0;width:48px;text-align:center}
+td.n,th.n{padding:0;width:44px;text-align:center}
+.diag .n{width:clamp(22px,2.3vw,34px)}
 td.n{background:var(--light);color:var(--mute)}
 tr.on td.n{background:var(--gold);color:var(--ink);font-weight:700}
-td.n button{width:100%;min-width:44px;min-height:44px;height:100%;padding:0;border:0;border-radius:0;background:none;font-weight:inherit;color:inherit}
+td.n button{width:100%;min-width:44px;min-height:40px;height:100%;padding:0;border:0;border-radius:0;background:none;font-weight:inherit;color:inherit}
 td.n button:focus-visible{outline-offset:-4px}
-#guess{width:88px;min-height:48px;padding:4px 10px;border:2px solid var(--maroon);border-radius:6px;text-align:center}
-#result{margin-top:18px}
-#all{padding-bottom:36px}
-#board{display:grid;gap:24px clamp(24px,3vw,44px)}
-#board h2,#try h2{font-size:clamp(20px,1.9vw,26px);margin-bottom:10px;color:var(--ink)}
-#all{font-size:clamp(16px,1.5vw,20px)}
-#all th,#all td{height:44px}#result th,#result td{height:40px}
-pre{margin:0;background:var(--light);padding:14px 16px;font:clamp(15px,1.35vw,18px)/1.55 'Roboto Mono',Consolas,monospace;overflow-x:auto}
-pre b{color:var(--green)}
-code{font:.94em 'Roboto Mono',Consolas,monospace;background:var(--light);padding:1px 4px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}h2 code{background:none;padding:0}
-select{min-height:40px;padding:0 4px;border:1.5px solid var(--mute);border-radius:4px;background:#fff;font-size:max(16px,1em)}
+select{min-height:38px;padding:0 2px;border:1.5px solid var(--mute);border-radius:4px;background:#fff;font-size:max(16px,1em)}
 td.sel{padding-inline:4px}
-figure{margin:0;max-width:400px}
-.venn{display:block;width:100%;height:auto}
-.venn .m,.venn .k{fill:#fff}.venn .k{fill:var(--gold)}
+
+.venn{display:block;width:100%;max-width:400px;height:auto;margin-inline:auto}
+.venn .m{fill:#fff}.venn .k{fill:var(--gold)}
 .venn circle{fill:none;stroke:var(--maroon);stroke-width:3}
 .venn text{font:19px Arial,Arimo,sans-serif;fill:var(--ink);text-anchor:middle}
 .venn .t{font-weight:700;fill:var(--maroon)}
 .venn .off{fill:var(--mute);text-decoration:line-through}
 .venn .chip{fill:var(--maroon)}.venn .now{fill:#fff;font-weight:700}
-figcaption{margin-top:8px}
-#circles1{margin-top:22px}
-#circles{margin-top:22px}
-#why{margin-top:16px;min-height:2.9em}
-#reset{margin-top:12px}
-#try ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px clamp(24px,3vw,44px);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
-#try span{display:block;color:var(--mute)}
-#try .ok span{color:var(--green);font-weight:700}
-@media(min-width:900px){#steps{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}#d1,#left{max-width:760px}#circles1{width:clamp(280px,24vw,370px);margin:calc(-2*clamp(40px,3.7vw,50px) + 14px) 0 0 auto}}
-@media(min-width:1120px){#board{grid-template-columns:minmax(0,.98fr) minmax(0,1.5fr) minmax(0,.8fr);}#try{grid-column:1/-1}}
-@media(max-width:700px){header img{order:0}nav{order:1;width:100%}header .wrap{gap:10px 16px}header img{width:44px;height:44px}}
-@media(max-width:480px){.diag th,.diag td{padding-inline:4px}.diag td.sel{padding-inline:2px}.diag .n{width:20px;padding:0}.diag select{padding:0}nav a{padding-inline:11px;font-size:15px}#steps button,#joins button{padding-inline:12px}td.n,th.n{width:44px}}
+
+#goals{list-style:none;margin:0;padding:0;display:grid}
+#goals li{padding:14px 18px}
+#goals li+li{border-top:1.5px solid var(--frame)}
+#goals span{display:block;margin-top:4px;color:var(--mute)}
+#goals .ok span{color:var(--green);font-weight:700}
+#try .ph{justify-content:flex-start;flex-wrap:wrap}
+
+@media(min-width:760px){
+ #board{grid-template-columns:1fr 1fr}#top,#tables,#try{grid-column:1/-1}
+ #top{display:grid;grid-template-columns:auto 1fr}#pick{border-bottom:0;border-right:1.5px solid var(--frame)}
+ #ask{grid-template-columns:1fr auto;min-height:164px}
+ .steps #joins .row{display:grid;grid-template-columns:1fr 1fr}
+ #goals{grid-template-columns:repeat(3,1fr)}#goals li+li{border-top:0;border-left:1.5px solid var(--frame)}
+}
+@media(min-width:760px) and (max-width:1000px){#joins .row{max-width:330px}#ask{grid-template-columns:1fr}}
+@media(min-width:1120px){#board{grid-template-columns:minmax(0,1.72fr) minmax(0,1.12fr) minmax(0,1fr)}#tables{grid-column:auto}}
+@media(max-width:759px){#joins .row:first-child{display:grid;grid-template-columns:1fr 1fr}#small{display:block}nav{order:1;width:100%}header img{width:44px;height:44px}}
+@media(max-width:350px){.wrap{padding-inline:8px}.diag{font-size:14px}.ph,.pb{padding-inline:7px!important}}
+@media(max-width:480px){.ph,.pb,#pick,#ask,#query,#goals li{padding-inline:12px}.diag th,.diag td{padding-inline:4px}.diag td.sel{padding-inline:2px}.diag .n{width:20px;padding:0}.diag select{padding:0}nav a{padding-inline:11px;font-size:15px}#pick button{padding-inline:11px}}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.strip{height:14px;background:linear-gradient(var(--maroon) 0 9px,var(--bright) 9px)}
 </style></head><body>
 <div class="strip"></div>
 <header><div class="wrap"><h1>SQL joins</h1><nav aria-label="View"><a id="v-steps" href="#steps">Step by step</a><a id="v-all" href="#all">Try it yourself</a></nav></div></header>
 <main class="wrap">
-<div id="joins" class="row" role="group" aria-label="Join"></div>
-<section id="stepsView"><div id="steps"><div id="left"><div id="d1" class="diag"></div><figure id="circles1"></figure></div><div id="panel" aria-live="polite"></div></div></section>
-<section id="allView" hidden><div id="all">
+<p id="small">This works best on a computer. On a phone, scroll down to see the circles and the result.</p>
 <div id="board">
-<div><h2>Query</h2><pre id="sql" tabindex="0" aria-label="SQL query"></pre><figure id="circles"></figure></div>
-<div><h2>Tables</h2><div id="d2" class="diag"></div><p id="why" aria-live="polite"></p><button id="reset" type="button">Reset the data</button></div>
-<div><h2 id="rt"></h2><div id="res"></div></div>
-<section id="try"><h2>Try these</h2><p>Change the <code>org_id</code> values in the <code>student</code> table.</p><ul id="goals"></ul></section>
+<section id="top" class="panel">
+<div id="pick"><h2 id="ph">Choose a join</h2><div id="joins"></div></div>
+<div id="ask" aria-live="polite"></div>
+<div id="query"><h2>Query</h2><pre id="sql" tabindex="0" aria-label="SQL query"></pre></div>
+</section>
+<section id="tables" class="panel"><div class="ph"><h2>Tables</h2><button id="reset" type="button">Reset the data</button></div><div class="pb"><div id="d" class="diag"></div><p id="tip" class="help"></p></div></section>
+<section class="panel"><div class="ph"><h2>Venn diagram</h2></div><div class="pb"><div id="circles"></div><p id="vtip" class="help"></p></div></section>
+<section class="panel"><div class="ph"><h2 id="rt"></h2><button id="hide" type="button"></button></div><div class="pb"><div id="res"></div><p id="why" class="help" aria-live="polite"></p></div></section>
+<section id="try" class="panel"><div class="ph"><h2>Try these</h2><p class="mute">Change the <code>org_id</code> values in the <code>student</code> table.</p></div><ul id="goals"></ul></section>
 </div>
-</div></section>
 </main>
 <script>{
 const $=i=>document.getElementById(i),NAMES=['Ana','Ben','Carla','Dan','Ella'],START=[1,2,null,1,null],ORG={1:'Debate',2:'Robotics',3:'Chess'},OIDS=[1,2,3];
@@ -151,17 +168,21 @@ function ask(x,j){
  if(x.r==='L'){const n=NAMES[x.s],y=kept(x,j);return{q:`Does ${n} stay in ${a}?`,h:`${n}’s org_id is <i>NULL</i>, so no org matches.`,a:y?`Yes, ${n} stays.`:`No, ${n} is not included.`,w:y?`${A} keeps all students. The org_name is <i>NULL</i>.`:j==='inner'?`${A} keeps only the matches.`:`${A} keeps all orgs, but only the students with a match.`}}
  const n=ORG[x.o],y=kept(x,j);return{q:`Does ${n} stay in ${a}?`,h:`No student has org_id ${x.o}.`,a:y?`Yes, ${n} stays.`:`No, ${n} is not included.`,w:y?`${A} keeps all orgs. The name is <i>NULL</i>.`:j==='inner'?`${A} keeps only the matches.`:`${A} keeps all students, but only the orgs with a match.`}}
 function drawSteps(){
- const all=items(START),n=all.length,j=st.join,last=n+1,done=all.slice(0,st.i===last?n:Math.max(0,st.i-1+(st.shown?1:0))),x=st.i>0&&st.i<last?all[st.i-1]:null;
+ const all=items(START),n=all.length,j=st.join,last=n+1,end=st.i===last,done=all.slice(0,end?n:Math.max(0,st.i-1+(st.shown?1:0))),x=st.i>0&&!end?all[st.i-1]:null;
  const on=new Set,out=new Set;
  for(const d of done)if(!kept(d,j))out.add(d.r==='R'?'o'+d.o:'s'+d.s);
  if(x){if(x.s!==null)on.add('s'+x.s);if(x.o!==null&&(st.shown||x.r==='R'))on.add('o'+x.o)}
- diagram($('d1'),START,{on:x&&st.shown&&!kept(x,j)?new Set:on,out,lines:done.filter(d=>d.r==='M').map(d=>({s:d.s,o:d.o,on:d===x||st.i===last,fresh:d===x&&fresh==='line'}))});
- const total=all.filter(d=>kept(d,j)),so=done.filter(d=>kept(d,j)).length;let h;
- if(st.i===0)h=`<p class="count">Guess first</p><h2>How many rows will ${J[j].a} return?</h2><p class="say">Look at the two tables. The rows match when the <code>org_id</code> is the same.</p><div class="row"><label for="guess">Our guess</label><input id="guess" inputmode="numeric" autocomplete="off" maxlength="2" value="${st.guess}"><button type="button" id="next" class="go">Start matching</button></div>`;
- else if(x){const t=ask(x,j);h=`<p class="count">Step ${st.i} of ${n}. ${st.shown||so?`Rows so far: ${so}`:'No rows yet'}</p><h2>${st.shown?t.a:t.q}</h2><p class="say">${fmt(st.shown?t.w:t.h)}</p><div class="row"><button type="button" id="back">Back</button><button type="button" id="next" class="go">${!st.shown?'Show the answer':st.i===n?'See the result':'Next'}</button></div>`}
- else{const g=st.guess,ok=+g===total.length;h=`<p class="count">${J[j].b}: the result</p><h2>${cap(J[j].a)} returns ${pl(total.length)}.</h2><p class="say">${g===''?'':ok?`You guessed ${g}, and that is right.`:`You guessed ${g}. Which row did you count differently?`}</p><div id="result">${result(total,d=>d.r!=='M')}</div><div class="row"><button type="button" id="back">Back</button>${j==='full'?'<a id="toall" href="#all" style="color:var(--maroon);font-weight:700;padding:10px 0">Now try it yourself</a>':`<button type="button" id="next" class="go">Try ${J[FOUR[FOUR.indexOf(j)+1]].a}</button>`}</div>`}
- $('panel').innerHTML=h;
- const end=st.i===last;$('circles1').innerHTML=venn(done,j,{fill:end,now:x&&st.shown&&kept(x,j)?x:null,label:tell(done)})+(end?'<figcaption>Each name in gold is one row.</figcaption>':'')}
+ diagram($('d'),START,{on:x&&st.shown&&!kept(x,j)?new Set:on,out,lines:done.filter(d=>d.r==='M').map(d=>({s:d.s,o:d.o,on:d===x,fresh:d===x&&fresh==='line'}))});
+ const rs=done.filter(d=>kept(d,j)),stay=x&&st.shown&&kept(x,j)?x:null;let t,b;
+ if(st.i===0){t=['Guess first',`How many rows will ${J[j].a} return?`,'Look at the two tables. The rows match when the <code>org_id</code> is the same.'];b=`<label for="guess">Our guess</label><input id="guess" inputmode="numeric" autocomplete="off" maxlength="2" value="${st.guess}"><button type="button" id="next" class="go">Start matching</button>`}
+ else if(x){const a=ask(x,j);t=[`Step ${st.i} of ${n}`,st.shown?a.a:a.q,fmt(st.shown?a.w:a.h)];b=`<button type="button" id="back">Back</button><button type="button" id="next" class="go">${!st.shown?'Show the answer':st.i===n?'See the result':'Next'}</button>`}
+ else{const g=st.guess;t=[`${J[j].b}: the result`,`${cap(J[j].a)} returns ${pl(rs.length)}.`,g===''?'':+g===rs.length?`You guessed ${g}, and that is right.`:`You guessed ${g}. Which row did you count differently?`];b='<button type="button" id="back">Back</button>'+(j==='full'?'<a id="toall" href="#all">Now try it yourself</a>':`<button type="button" id="next" class="go">Try ${J[FOUR[FOUR.indexOf(j)+1]].a}</button>`)}
+ $('ask').innerHTML=`<div><p class="mute">${t[0]}</p><h2>${t[1]}</h2><p class="say">${t[2]}</p></div><div class="row">${b}</div>`;
+ $('tip').textContent=end&&out.size?'Crossed-out rows are not in the result.':'';
+ $('circles').innerHTML=venn(done,j,{fill:end,now:stay,label:tell(done)});
+ $('vtip').textContent=end?'Each name in gold is one row.':'Each name goes in after we match it.';
+ $('rt').textContent=(end?'Result: ':'So far: ')+pl(rs.length);
+ $('res').innerHTML=rs.length?result(rs,d=>d===stay):'';$('why').textContent=rs.length?'':'No rows yet.'}
 function next(){const n=items(START).length;fresh=null;
  if(st.i===0){st.i=1;st.shown=false}
  else if(st.i<=n){if(!st.shown){st.shown=true;fresh='line'}else{st.i++;st.shown=false}}
@@ -178,30 +199,36 @@ function drawAll(){
  if(!st.hide)for(const x of all)if(!kept(x,st.q)){out.add('s'+x.s);out.add('o'+x.o)}
  for(const k of stay)out.delete(k);
  const on=new Set;if(p){if(p.s!==null)on.add('s'+p.s);if(p.o!==null)on.add('o'+p.o)}
- diagram($('d2'),st.ids,{on,out,edit:true,lines:st.hide?[]:all.filter(x=>x.r==='M').map(x=>({s:x.s,o:x.o,on:x===p}))});
- $('circles').innerHTML=venn(st.hide?[]:all,st.q,{fill:!st.hide,now:p,label:st.hide?'Two circles, student and org. The parts that this query keeps are hidden.':`${tell(all)} This query keeps ${rs.length} of these names.`})+(st.hide?'':'<figcaption>Each name in gold is one row.</figcaption>');
- $('rt').textContent=st.hide?'Result':`Result: ${pl(rs.length)}`;
- $('res').innerHTML=(st.hide?'<p>How many rows will this query return?</p>':rs.length?result(rs,x=>x===p,true):'<p>No rows match this query.</p>')+`<div class="row" style="margin-top:16px"><button type="button" id="hide">${st.hide?'Show the result':'Hide the result'}</button></div>`;
- $('why').innerHTML=fmt(st.hide?'Guess first, then show the result.':!p?(rs.length?'Pick a row number in the result to see where the row came from.':''):p.r==='M'?`${NAMES[p.s]} and ${ORG[p.o]} have the same org_id, ${p.o}.`:p.r==='L'?`${NAMES[p.s]}’s org_id is <i>NULL</i>, so the org_name is <i>NULL</i>.`:`No student has org_id ${p.o}, so the name is <i>NULL</i>.`);
+ diagram($('d'),st.ids,{on,out,edit:true,lines:st.hide?[]:all.filter(x=>x.r==='M').map(x=>({s:x.s,o:x.o,on:x===p}))});
+ $('tip').innerHTML=fmt('Change an org_id to see what happens.')+(out.size?' Crossed-out rows are not in the result.':'');
+ $('circles').innerHTML=venn(st.hide?[]:all,st.q,{fill:!st.hide,now:p,label:st.hide?'Two circles, student and org. The parts that this query keeps are hidden.':`${tell(all)} This query keeps ${rs.length} of these names.`});
+ $('vtip').textContent=st.hide?'Which parts will be gold?':'Each name in gold is one row.';
+ $('rt').textContent=st.hide?'Result':`Result: ${pl(rs.length)}`;$('hide').textContent=st.hide?'Show':'Hide';$('hide').setAttribute('aria-label',st.hide?'Show the result':'Hide the result');
+ $('res').innerHTML=!st.hide&&rs.length?result(rs,x=>x===p,true):'';
+ $('why').innerHTML=fmt(st.hide?'How many rows will this query return? Guess first, then show the result.':!p?(rs.length?'Pick a row number to see where the row came from.':'No rows match this query.'):p.r==='M'?`${NAMES[p.s]} and ${ORG[p.o]} have the same org_id, ${p.o}.`:p.r==='L'?`${NAMES[p.s]}’s org_id is <i>NULL</i>, so the org_name is <i>NULL</i>.`:`No student has org_id ${p.o}, so the name is <i>NULL</i>.`);
  if(!st.hide)GOALS.forEach((g,i)=>{if(g[1](st.q,rs.length))st.won[i]=1});
  $('goals').innerHTML=GOALS.map((g,i)=>`<li${st.won[i]?' class="ok"':''}>${g[0]}<span>${st.won[i]?'Solved':'Not solved yet'}</span></li>`).join('')}
 
 function draw(){
- const v=view(),cur=v==='all'?st.q:st.join;
- for(const k of ['steps','all']){$(k+'View').hidden=k!==v;k===v?$('v-'+k).setAttribute('aria-current','page'):$('v-'+k).removeAttribute('aria-current')}
- $('joins').innerHTML=(v==='all'?Object.keys(J):FOUR).map(k=>`<button type="button" id="j-${k}" data-j="${k}" aria-pressed="${k===cur}">${J[k].b}</button>`).join('');
+ const v=view(),A=v==='all',cur=A?st.q:st.join;
+ for(const k of ['steps','all'])k===v?$('v-'+k).setAttribute('aria-current','page'):$('v-'+k).removeAttribute('aria-current');
+ $('board').className=v;$('ask').hidden=A;for(const k of ['query','reset','hide','try'])$(k).hidden=!A;
+ $('ph').textContent='Choose a join';
+ const bs=ks=>`<div class="row">${ks.map(k=>`<button type="button" id="j-${k}" data-j="${k}" aria-pressed="${k===cur}">${J[k].b}</button>`).join('')}</div>`;
+ $('joins').innerHTML=bs(FOUR)+(A?'<p>Or keep only the rows with no match</p>'+bs(['noorg','nomem']):'');
  v==='all'?drawAll():drawSteps();fresh=null}
 function act(f,to){const id=document.activeElement?.id;f();draw();const e=$(to||id)||(id&&$('next'));if(id&&e&&document.activeElement!==e)e.focus({preventScroll:true})}
 $('joins').onclick=e=>{const b=e.target.closest('button');if(b)act(()=>{if(view()==='all'){st.q=b.dataset.j;st.pick=null}else start(b.dataset.j)})};
-$('panel').onclick=e=>{const b=e.target.closest('button');if(b)act(b.id==='next'?next:back)};
-$('panel').oninput=e=>{if(e.target.id==='guess')st.guess=e.target.value=e.target.value.replace(/\D/g,'')};
-$('panel').onkeydown=e=>{if(e.target.id==='guess'&&e.key==='Enter')act(next,'next')};
-$('d2').onchange=e=>act(()=>{st.ids[+e.target.dataset.s]=e.target.value===''?null:+e.target.value;st.pick=null});
-$('res').onclick=e=>{if(e.target.id==='hide')return act(()=>{st.hide=!st.hide;st.pick=null});const r=e.target.closest('[data-r]');if(r)act(()=>{const i=+r.dataset.r;st.pick=st.pick===i?null:i})};
+$('ask').onclick=e=>{const b=e.target.closest('button');if(b)act(b.id==='next'?next:back)};
+$('ask').oninput=e=>{if(e.target.id==='guess')st.guess=e.target.value=e.target.value.replace(/\D/g,'')};
+$('ask').onkeydown=e=>{if(e.target.id==='guess'&&e.key==='Enter')act(next,'next')};
+$('d').onchange=e=>e.target.dataset.s&&act(()=>{st.ids[+e.target.dataset.s]=e.target.value===''?null:+e.target.value;st.pick=null});
+$('res').onclick=e=>{const r=e.target.closest('[data-r]');if(r)act(()=>{const i=+r.dataset.r;st.pick=st.pick===i?null:i})};
+$('hide').onclick=()=>act(()=>{st.hide=!st.hide;st.pick=null});
 $('reset').onclick=()=>act(()=>{st.ids=[...START];st.pick=null});
 // a presentation clicker sends arrow or page keys
 addEventListener('keydown',e=>{if(view()!=='steps'||/INPUT|SELECT/.test(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;const f={ArrowRight:next,PageDown:next,ArrowLeft:back,PageUp:back}[e.key];if(f){e.preventDefault();act(f,'next')}});
 addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
-const ro=new ResizeObserver(()=>{for(const d of ['d1','d2'])if($(d).lines)wires($(d))});ro.observe($('d1'));ro.observe($('d2'));document.fonts?.ready.then(()=>{for(const d of ['d1','d2'])if($(d).lines)wires($(d))});
+const re=()=>{if($('d').lines)wires($('d'))};new ResizeObserver(re).observe($('d'));document.fonts?.ready.then(re);
 draw();
 }</script></body></html>
