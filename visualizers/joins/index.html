@@ -104,7 +104,7 @@ td.sel{padding-inline:4px}
 #goals li+li{border-top:1.5px solid var(--frame)}
 #goals span{display:block;margin-top:4px;color:var(--mute)}
 #goals .ok span{color:var(--green);font-weight:700}
-#try .ph{justify-content:flex-start;flex-wrap:wrap}
+#topen{display:flex;align-items:center;width:100%;min-height:54px;padding:8px 18px;border:0;background:none;text-align:left;font:inherit;border-radius:7px}#topen .i:last-child{margin:0;transition:transform .2s}#topen[aria-expanded=true] .i:last-child{transform:rotate(180deg)}#topen small{margin-left:auto;margin-right:14px;font:400 max(16px,.72em)/1.3 Arial,Helvetica,sans-serif;color:var(--mute)}#topen:focus-visible{outline-offset:-4px}#tbody{border-top:1.5px solid var(--frame)}#tbody>p{padding:12px 18px 0}
 
 /* the helper: a card at the bottom, and only the part it talks about stays bright */
 #tour{position:fixed;z-index:5;left:50%;bottom:8px;transform:translateX(-50%);width:min(760px,calc(100% - 24px));display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:#fff;border:3px solid var(--maroon);border-radius:8px;padding:10px 18px;box-shadow:0 6px 28px rgb(99 16 32/.35)}
@@ -121,7 +121,7 @@ td.sel{padding-inline:4px}
  #goals{grid-template-columns:1fr 1fr}#goals li:nth-child(even){border-left:1.5px solid var(--frame)}#goals li:nth-child(2){border-top:0}
 }
 @media(min-width:760px) and (max-width:959px) and (min-height:481px){#ask{grid-template-columns:1fr}.all #joins .row{max-width:300px}#vennp .venn{max-width:340px}}
-@media(min-width:960px) and (min-height:481px){#board{grid-template-columns:minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,1fr)}#tables,#vennp,#resp{grid-column:auto;grid-row:auto;align-self:auto}}
+@media(min-width:960px) and (min-height:481px){#board{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1.1fr)}#board.novenn{grid-template-columns:minmax(0,1.6fr) minmax(0,1.1fr) auto}#tables,#vennp,#resp{grid-column:auto;grid-row:auto;align-self:auto}}
 @media(min-width:960px) and (max-width:1119px){.diag th,.diag td{padding-inline:6px}.all #joins .row{max-width:330px}}
 @media(min-width:1120px) and (min-height:481px){#goals{grid-template-columns:repeat(4,1fr)}#goals li{border-top:0!important}#goals li+li{border-left:1.5px solid var(--frame)}}
 @media(min-width:760px) and (min-height:481px) and (max-height:700px){.strip{height:6px!important}header .wrap{padding-block:4px}#board{gap:10px;padding-top:10px}.ph{min-height:46px;padding-block:0}}
@@ -186,6 +186,12 @@ select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 }
 @media(max-width:480px){select{padding:0 16px 0 6px;background-position:right 5px center}}
 @media(max-width:374px){#joins p~.row .long{text-align:center}#joins p~.row button{justify-content:center;align-items:center;padding-inline:6px}select{padding:0 17px 0 5px;background-position:right 5px center}}
+@media(min-width:760px) and (min-height:481px){.novenn #vennp{align-self:start}.novenn #vennp .pb{display:none}.novenn #vennp .ph{border-bottom:0}}
+@media(min-width:960px) and (max-width:1150px){#vhide .i{display:none}}
+@media(min-width:760px) and (max-width:959px) and (min-height:481px){.steps #resp{min-height:310px}}
+@media(max-width:759px),(max-height:480px){#topen{padding:8px 12px;min-height:50px;font-size:18px}#topen small{font-size:15px;margin-right:10px;padding-left:10px;white-space:nowrap}#tbody>p{padding:10px 12px 0}}
+@media(max-width:374px){#topen small{display:none}}
+#topen span{margin-right:auto}#goals b:not(.sr){white-space:nowrap}#tbody>p{padding-bottom:12px!important}#goals{border-top:1.5px solid var(--frame)}
 </style></head><body>
 <div class="strip"></div>
 <header><div class="wrap"><h1>SQL joins</h1><nav aria-label="View"><a id="v-steps" href="#steps">Step by step</a><a id="v-all" href="#all">Try it yourself</a></nav><button type="button" id="help" title="How to use this page"><b aria-hidden="true">?</b><span>Help</span></button></div></header>
@@ -199,9 +205,9 @@ select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 </section>
 <section id="tables" class="panel"><div class="ph"><h2><i data-i="table"></i>Tables</h2><span id="won" role="status"></span><button id="reset" type="button"><i data-i="reset"></i>Reset the data</button></div><div class="pb"><div id="d" class="diag"></div><p id="tip" class="help"></p></div></section>
 <div id="tabs" role="group" aria-label="Show below the tables"></div>
-<section id="vennp" class="panel"><div class="ph"><h2><i data-i="venn"></i>Venn diagram</h2></div><div class="pb"><div id="circles"></div><p id="vtip" class="help"></p></div></section>
 <section id="resp" class="panel"><div class="ph"><h2><i data-i="list"></i><span id="rt"></span></h2><button id="hide" type="button"></button></div><div class="pb"><div id="res"></div><p id="why" class="help" aria-live="polite"></p></div></section>
-<section id="try" class="panel"><div class="ph"><h2><i data-i="flag"></i>Try these</h2><p class="mute">Choose the join, then change the <code>org_id</code> values.</p></div><ul id="goals"></ul></section>
+<section id="vennp" class="panel"><div class="ph"><h2><i data-i="venn"></i>Venn diagram</h2><button id="vhide" type="button"></button></div><div class="pb"><div id="circles"></div><p id="vtip" class="help"></p></div></section>
+<section id="try" class="panel"><h2><button type="button" id="topen" aria-expanded="false" aria-controls="tbody"><i data-i="flag"></i><span>Challenge yourself</span><small id="tcount"></small><i data-i="down"></i></button></h2><div id="tbody" hidden><p class="mute">Choose the join, then change the <code>org_id</code> values.</p><ul id="goals"></ul></div></section>
 </div>
 </main>
 <div id="tour" role="dialog" aria-modal="true" aria-label="How to use this page" hidden><div id="tourtext" aria-live="polite"></div><div class="row"><button type="button" id="tclose">Close</button><button type="button" id="tback">Back</button><button type="button" id="tnext" class="go">Next</button></div></div>
@@ -216,9 +222,9 @@ const GOALS=[['Make an <b>inner join</b> return <b>0 rows</b>.','inner',rs=>rs.l
  ['Make an <b>inner join</b> return <b>5 rows</b>, with <b>every org</b> in the result.','inner',rs=>rs.length===5&&new Set(rs.map(x=>x.o)).size===3],
  ['Make a <b>right join</b> return <b>7 rows</b>.','right',rs=>rs.length===7,'What if many students join the same org?'],
  ['Make <b>Orgs with no members</b> return <b>0 rows</b>.','nomem',rs=>rs.length===0]];
-let st={join:'inner',i:0,shown:false,guess:'',q:'inner',ids:[...START],pick:null,hide:false,won:[]},fresh=null,tab='venn';
+let st={join:'inner',i:0,shown:false,guess:'',q:'inner',ids:[...START],pick:null,hide:false,won:[]},fresh=null,tab='res',nv=false,ch=false; // ch: the challenges are open. nv: the Venn diagram is hidden
 // icons: simple lines in the color of the text. A join button shows the circles, with the parts that the join keeps in gold
-const ICON={code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',table:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.5h18M3 14.8h18M9.5 4v16"/>',venn:'<circle cx="8.7" cy="12" r="6.2"/><circle cx="15.3" cy="12" r="6.2"/>',list:'<path d="M3 6.5l1.8 1.8L8 5M3 13l1.8 1.8L8 11.5M3 19.5l1.8 1.8L8 18M12 7h9M12 13.300h9M12 19.600h9"/>',flag:'<path d="M5 21V4M5 4.500h13l-3 4.5 3 4.500H5"/>',reset:'<path d="M4 4v5.500h5.500M4.6 9.500A8 8 0 1 1 4 13"/>',eye:'<path d="M2 12s3.6-6.5 10-6.500S22 12 22 12s-3.6 6.5-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',shut:'<path d="M2 12s3.6-6.5 10-6.500S22 12 22 12s-3.6 6.5-10 6.500S2 12 2 12zM4 20L20 4"/>'};
+const ICON={code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',table:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.5h18M3 14.8h18M9.5 4v16"/>',venn:'<circle cx="8.7" cy="12" r="6.2"/><circle cx="15.3" cy="12" r="6.2"/>',list:'<path d="M3 6.5l1.8 1.8L8 5M3 13l1.8 1.8L8 11.5M3 19.5l1.8 1.8L8 18M12 7h9M12 13.300h9M12 19.600h9"/>',flag:'<path d="M5 21V4M5 4.500h13l-3 4.5 3 4.500H5"/>',down:'<path d="M5 9l7 7 7-7"/>',reset:'<path d="M4 4v5.500h5.500M4.6 9.500A8 8 0 1 1 4 13"/>',eye:'<path d="M2 12s3.6-6.5 10-6.500S22 12 22 12s-3.6 6.5-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',shut:'<path d="M2 12s3.6-6.5 10-6.500S22 12 22 12s-3.6 6.5-10 6.500S2 12 2 12zM4 20L20 4"/>'};
 const icon=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 const MINI={L:'M14 2.070A8 8 0 1 0 14 15.930A8 8 0 0 1 14 2.070Z',M:'M14 2.070A8 8 0 0 1 14 15.930A8 8 0 0 1 14 2.070Z',R:'M14 2.070A8 8 0 1 1 14 15.930A8 8 0 0 0 14 2.070Z'};
 const mini=j=>`<svg class="mini-venn" viewBox="0 0 28 18" aria-hidden="true">${[...J[j].keep].map(k=>`<path d="${MINI[k]}"/>`).join('')}<circle cx="10" cy="9" r="8"/><circle cx="18" cy="9" r="8"/></svg>`;
@@ -315,34 +321,36 @@ function drawAll(){
  $('why').innerHTML=fmt(st.hide?'How many rows will this query return? Guess first, then show the result.':p?(p.r==='M'?`${NAMES[p.s]} and ${ORG[p.o]} have the same org_id, ${p.o}.`:p.r==='L'?`${NAMES[p.s]}’s org_id is <i>NULL</i>, so no org matches. That is why the org_name is <i>NULL</i>.`:`No student has org_id ${p.o}. That is why the name is <i>NULL</i>.`)
   :(q.f?`${cap(J[q.f].a)} first makes ${pl(all.filter(x=>kept(x,q.f)).length)}. Then <b>WHERE</b> keeps only the rows with no match. `:'')+(rs.length?'Pick a row number to see where the row came from.':'No rows match this query.'));
  const fits=GOALS.map(g=>{const xs=all.filter(x=>kept(x,g[1]));return g[2](xs)?xs:null});
- if(!st.hide)GOALS.forEach((g,i)=>{if(fits[i]&&g[1]===st.q)st.won[i]=fits[i].length?why(fits[i],false):'No row is kept, so 0 rows.'});
- const won=st.won.filter(Boolean).length;$('won').innerHTML=won?cat('yay')+`<span>Solved ${won} of ${GOALS.length}</span>`:'';$('won').classList.toggle('new',won>was);
+ if(!st.hide&&ch)GOALS.forEach((g,i)=>{if(fits[i]&&g[1]===st.q)st.won[i]=fits[i].length?why(fits[i],false):'No row is kept, so 0 rows.'});
+ const won=st.won.filter(Boolean).length;$('won').innerHTML=won?cat('yay')+`<span>Solved ${won} of ${GOALS.length}</span>`:'';$('won').classList.toggle('new',won>was);$('tcount').textContent=won?`Solved ${won} of ${GOALS.length}`:`${GOALS.length} challenges`;
  $('goals').innerHTML=GOALS.map((g,i)=>`<li${st.won[i]?' class="ok"':''}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>${st.won[i]?'<path d="M7.5 12.5l3 3 6-6.5"/>':''}</svg><div>${g[0]}${st.won[i]?`<span>Solved. ${st.won[i]}</span>`:`<span>${fits[i]&&!st.hide?`The data is right. Now choose “${J[g[1]].b}”.`:'<b class="sr">Not solved yet</b>'}</span>${g[3]?`<details><summary>Hint</summary>${g[3]}</details>`:''}`}</div></li>`).join('');
  $('board').classList.remove('going');$('small').hidden=false;tabs(st.hide?'Result':pl(rs.length))}
 // on a phone, the circles, the result and the query share one place, below the tables
-function tabs(n){const A=view()==='all';if(!A&&tab==='sql')tab='venn';$('board').dataset.tab=tab;
- $('tabs').innerHTML=[['venn','Circles','venn'],['res',n,'list'],...(A?[['sql','SQL','code']]:[])].map(([k,t,i])=>`<button type="button" id="t-${k}" data-t="${k}" aria-pressed="${k===tab}">${icon(i)}${t}</button>`).join('')}
+// Show or Hide for the Venn diagram. The helper always shows it. Call this before draw(), because the arrows need the new widths
+function vennbox(){const h=nv&&tour===null;$('board').classList.toggle('novenn',h);$('vhide').innerHTML=icon(h?'eye':'shut')+(h?'Show':'Hide');$('vhide').setAttribute('aria-label',(h?'Show':'Hide')+' the Venn diagram')}
+function tabs(n){const A=view()==='all';if(!A&&tab==='sql')tab='res';$('board').dataset.tab=tab;
+ $('tabs').innerHTML=[['res',n,'list'],['venn','Circles','venn'],...(A?[['sql','SQL','code']]:[])].map(([k,t,i])=>`<button type="button" id="t-${k}" data-t="${k}" aria-pressed="${k===tab}">${icon(i)}${t}</button>`).join('')}
 
 // ---- how to use: one short tour for each mode. It opens only from its button
 const TOURS={steps:[
  ['top','Choose a join, then guess','Type how many rows you expect, and choose “Start matching”.','Let everyone say a number before you start.'],
  ['top','Answer one question at a time','Think of your answer before you choose “Show the answer”.','The arrow keys or a clicker also work.'],
  ['tables','Look for the gold rows','They are the rows in the question. An arrow connects the rows that match.'],
- ['vennp','Watch the circles','Each name goes in after we check it. At the end, the parts that the join keeps turn gold.'],
- ['resp','Check your guess','The result grows one row at a time. At the end, compare it with your guess.']],
+ ['resp','Check your guess','The result grows one row at a time. At the end, compare it with your guess.'],
+ ['vennp','Watch the circles','Each name goes in after we check it. At the end, the parts that the join keeps turn gold.']],
 all:[
  ['top','Choose a join','The query changes too, so you can see the SQL for each one.'],
  ['tables','Change the data','Pick another org_id for any student. The arrows show which rows match.'],
- ['vennp','Look at the circles','The gold parts are what the join keeps. Each name in gold is one row in the result.'],
  ['resp','Read the result','Pick a row number to see where the row came from.','Choose “Hide”, change the data, and let everyone guess first.'],
- ['try','Now solve these','Choose the join in each one. Then change the data until it says “Solved”.']]};
+ ['vennp','Look at the circles','The gold parts are what the join keeps. Each name in gold is one row in the result.'],
+ ['try','Challenge yourself','Choose the join in each one. Then change the data until it says “Solved”.']]};
 let tour=null,before=null;
 const small=()=>getComputedStyle($('top')).display==='contents';
 function show(i){
  const v=view(),T=TOURS[v];if(tour===null)before={st,tab,y:scrollY};tour=i;const [id,h,t,teach]=T[i];
  // an example on the page, so that the helper never points at an empty box. Your own work comes back at the end
  st=v==='all'?{...before.st,hide:false}:{...before.st,...(i<1?{i:0}:i<3?{i:1,shown:i===2}:{i:items(START).length+1})};
- tab=id==='resp'?'res':'venn';draw();
+ tab=id==='vennp'?'venn':'res';vennbox();chal();draw();
  $('tour').hidden=false;document.body.classList.add('touring');for(const e of ['main','header'])document.querySelector(e).inert=true;
  for(const p of document.querySelectorAll('.panel'))p.classList.toggle('spot',p.id===id);
  $('tourtext').innerHTML=`<p class="mute">${i+1} of ${T.length}</p><h3>${h}</h3><p>${fmt(t)}</p>${teach?`<p class="teach"><b>For teachers:</b> ${teach}</p>`:''}`;
@@ -351,7 +359,7 @@ function show(i){
  $('tour').classList.toggle('left',$(at).getBoundingClientRect().left>innerWidth/3);
  $(at).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('tnext').focus({preventScroll:true})}
 function stop(focus=true){if(tour===null)return;const y=before.y;st=before.st;tab=before.tab;tour=before=null;$('tour').hidden=true;document.body.classList.remove('touring');
- for(const e of ['main','header'])document.querySelector(e).inert=false;for(const p of document.querySelectorAll('.spot'))p.classList.remove('spot');draw();if(focus){scrollTo(0,y);$('help').focus({preventScroll:true})}}
+ for(const e of ['main','header'])document.querySelector(e).inert=false;for(const p of document.querySelectorAll('.spot'))p.classList.remove('spot');vennbox();chal();draw();if(focus){scrollTo(0,y);$('help').focus({preventScroll:true})}}
 const go=d=>{const i=tour+d;i>=TOURS[view()].length?stop():show(Math.max(0,i))};
 $('help').onclick=()=>show(0);$('tnext').onclick=()=>go(1);$('tback').onclick=()=>go(-1);$('tclose').onclick=()=>stop();
 addEventListener('keydown',e=>{if(tour===null||e.altKey||e.ctrlKey||e.metaKey)return;const f={ArrowRight:()=>go(1),PageDown:()=>go(1),ArrowLeft:()=>go(-1),PageUp:()=>go(-1),Escape:()=>stop()}[e.key];if(f){e.preventDefault();e.stopImmediatePropagation();f()}});
@@ -372,6 +380,9 @@ $('ask').oninput=e=>{if(e.target.id==='guess')st.guess=e.target.value=e.target.v
 $('ask').onkeydown=e=>{if(e.target.id==='guess'&&(e.key==='Enter'||e.key==='PageDown'||e.key==='ArrowRight'&&e.target.selectionStart===e.target.value.length)){e.preventDefault();e.stopPropagation();act(next,'next');if(small())$('ask').scrollIntoView({block:'start'})}};
 $('d').onchange=e=>e.target.dataset.s&&act(()=>{st.ids[+e.target.dataset.s]=e.target.value===''?null:+e.target.value;st.pick=null});
 $('res').onclick=e=>{const r=e.target.closest('[data-r]');if(r)act(()=>{const i=+r.dataset.r;st.pick=st.pick===i?null:i})};
+$('vhide').onclick=()=>{nv=!nv;vennbox();act(()=>{})};vennbox();
+function chal(){const o=ch||tour!==null;$('tbody').hidden=!o;$('topen').setAttribute('aria-expanded',o)}
+$('topen').onclick=()=>{ch=!ch;chal();act(()=>{});if(ch)$('try').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 $('hide').onclick=()=>act(()=>{st.hide=!st.hide;st.pick=null});
 $('reset').onclick=()=>act(()=>{st.ids=[...START];st.pick=null});
 // a presentation clicker sends arrow or page keys
