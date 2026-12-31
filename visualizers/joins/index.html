@@ -70,13 +70,24 @@ pre b{color:var(--green)}
 code{font:.94em 'Roboto Mono',Consolas,monospace;background:var(--light);padding:1px 4px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}h2 code{background:none;padding:0}
 select{min-height:40px;padding:0 4px;border:1.5px solid var(--mute);border-radius:4px;background:#fff;font-size:max(16px,1em)}
 td.sel{padding-inline:4px}
+figure{margin:0;max-width:400px}
+.venn{display:block;width:100%;height:auto}
+.venn .m,.venn .k{fill:#fff}.venn .k{fill:var(--gold)}
+.venn circle{fill:none;stroke:var(--maroon);stroke-width:3}
+.venn text{font:19px Arial,Arimo,sans-serif;fill:var(--ink);text-anchor:middle}
+.venn .t{font-weight:700;fill:var(--maroon)}
+.venn .off{fill:var(--mute);text-decoration:line-through}
+.venn .chip{fill:var(--maroon)}.venn .now{fill:#fff;font-weight:700}
+figcaption{margin-top:8px}
+#circles1{margin-top:22px}
+#circles{margin-top:22px}
 #why{margin-top:16px;min-height:2.9em}
 #reset{margin-top:12px}
-#try ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+#try ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px clamp(24px,3vw,44px);grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 #try span{display:block;color:var(--mute)}
 #try .ok span{color:var(--green);font-weight:700}
-@media(min-width:900px){#steps{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
-@media(min-width:1120px){#board{grid-template-columns:minmax(0,.98fr) minmax(0,1.5fr) minmax(0,.8fr);grid-template-rows:auto 1fr}#board>:nth-child(2),#board>:nth-child(3){grid-row:1/3}#board>:nth-child(2){grid-column:2}#board>:nth-child(3){grid-column:3}#try{grid-column:1;grid-row:2}}
+@media(min-width:900px){#steps{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}#d1,#left{max-width:760px}#circles1{width:clamp(280px,24vw,370px);margin:calc(-2*clamp(40px,3.7vw,50px) + 14px) 0 0 auto}}
+@media(min-width:1120px){#board{grid-template-columns:minmax(0,.98fr) minmax(0,1.5fr) minmax(0,.8fr);}#try{grid-column:1/-1}}
 @media(max-width:700px){header img{order:0}nav{order:1;width:100%}header .wrap{gap:10px 16px}header img{width:44px;height:44px}}
 @media(max-width:480px){.diag th,.diag td{padding-inline:4px}.diag td.sel{padding-inline:2px}.diag .n{width:20px;padding:0}.diag select{padding:0}nav a{padding-inline:11px;font-size:15px}#steps button,#joins button{padding-inline:12px}td.n,th.n{width:44px}}
 [hidden]{display:none!important}
@@ -86,10 +97,10 @@ td.sel{padding-inline:4px}
 <header><div class="wrap"><h1>SQL joins</h1><nav aria-label="View"><a id="v-steps" href="#steps">Step by step</a><a id="v-all" href="#all">Try it yourself</a></nav></div></header>
 <main class="wrap">
 <div id="joins" class="row" role="group" aria-label="Join"></div>
-<section id="stepsView"><div id="steps"><div id="d1" class="diag"></div><div id="panel" aria-live="polite"></div></div></section>
+<section id="stepsView"><div id="steps"><div id="left"><div id="d1" class="diag"></div><figure id="circles1"></figure></div><div id="panel" aria-live="polite"></div></div></section>
 <section id="allView" hidden><div id="all">
 <div id="board">
-<div><h2>Query</h2><pre id="sql" tabindex="0" aria-label="SQL query"></pre></div>
+<div><h2>Query</h2><pre id="sql" tabindex="0" aria-label="SQL query"></pre><figure id="circles"></figure></div>
 <div><h2>Tables</h2><div id="d2" class="diag"></div><p id="why" aria-live="polite"></p><button id="reset" type="button">Reset the data</button></div>
 <div><h2 id="rt"></h2><div id="res"></div></div>
 <section id="try"><h2>Try these</h2><p>Change the <code>org_id</code> values in the <code>student</code> table.</p><ul id="goals"></ul></section>
@@ -122,6 +133,17 @@ function wires(el){
 const cell=(v)=>v===null?'<td class="nul">NULL</td>':`<td>${v}</td>`;
 const result=(rs,on,tap)=>'<table><tr><th class="n"><span aria-hidden="true"></span></th><th>name</th><th>org_name</th></tr>'+rs.map((x,i)=>`<tr${tap?` data-r="${i}"`:''}${on(x,i)?' class="on"':''}><td class="n">${tap?`<button type="button" id="r${i}" aria-pressed="${!!on(x,i)}" aria-label="Row ${i+1}: where it came from">${i+1}</button>`:i+1}</td>${cell(x.s===null?null:NAMES[x.s])}${cell(x.o===null?null:ORG[x.o])}</tr>`).join('')+'</table>';
 
+// two circles: students with no org, matches, orgs with no members. Every name is one row, so the gold names add up to the result
+const VA=125,VB=235,VR=105,VY=140,VH=Math.sqrt(VR*VR-55*55),VT=VY-VH,VU=VY+VH;
+const PART={L:[70,`M180 ${VT}A${VR} ${VR} 0 1 0 180 ${VU}A${VR} ${VR} 0 0 1 180 ${VT}Z`],M:[180,`M180 ${VT}A${VR} ${VR} 0 0 1 180 ${VU}A${VR} ${VR} 0 0 1 180 ${VT}Z`],R:[290,`M180 ${VT}A${VR} ${VR} 0 1 1 180 ${VU}A${VR} ${VR} 0 0 0 180 ${VT}Z`]};
+function venn(xs,j,{fill=true,now=null,label=''}={}){
+ const nm=x=>x.r==='R'?ORG[x.o]:NAMES[x.s];
+ return `<svg class="venn" viewBox="0 0 360 250" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>`+Object.entries(PART).map(([k,[,d]])=>`<path class="${fill&&J[j].keep.includes(k)?'k':'m'}" data-part="${k}" d="${d}"/>`).join('')
+ +`<circle cx="${VA}" cy="${VY}" r="${VR}"/><circle cx="${VB}" cy="${VY}" r="${VR}"/><text class="t" x="20" y="22" style="text-anchor:start">student</text><text class="t" x="340" y="22" style="text-anchor:end">org</text>`
+ +Object.entries(PART).map(([k,[cx]])=>{const l=xs.filter(x=>x.r===k);return l.map((x,i)=>{const y=VY+(i-(l.length-1)/2)*27,n=nm(x),w=n.length*10.5+14;return (x===now?`<rect class="chip" x="${cx-w/2}" y="${y-13}" width="${w}" height="26" rx="5"/>`:'')+`<text x="${cx}" y="${y+6.5}" class="${x===now?'now':kept(x,j)?'':'off'}">${n}</text>`}).join('')}).join('')+'</svg>'}
+const names=(xs,k)=>xs.filter(x=>x.r===k).map(x=>k==='R'?ORG[x.o]:NAMES[x.s]).join(', ')||'none';
+const tell=xs=>`Two circles, student and org. Only in student: ${names(xs,'L')}. In both: ${names(xs,'M')}. Only in org: ${names(xs,'R')}.`;
+
 // ---- one step at a time
 function ask(x,j){
  const a=J[j].a,A=cap(a);
@@ -138,7 +160,8 @@ function drawSteps(){
  if(st.i===0)h=`<p class="count">Guess first</p><h2>How many rows will ${J[j].a} return?</h2><p class="say">Look at the two tables. The rows match when the <code>org_id</code> is the same.</p><div class="row"><label for="guess">Our guess</label><input id="guess" inputmode="numeric" autocomplete="off" maxlength="2" value="${st.guess}"><button type="button" id="next" class="go">Start matching</button></div>`;
  else if(x){const t=ask(x,j);h=`<p class="count">Step ${st.i} of ${n}. ${st.shown||so?`Rows so far: ${so}`:'No rows yet'}</p><h2>${st.shown?t.a:t.q}</h2><p class="say">${fmt(st.shown?t.w:t.h)}</p><div class="row"><button type="button" id="back">Back</button><button type="button" id="next" class="go">${!st.shown?'Show the answer':st.i===n?'See the result':'Next'}</button></div>`}
  else{const g=st.guess,ok=+g===total.length;h=`<p class="count">${J[j].b}: the result</p><h2>${cap(J[j].a)} returns ${pl(total.length)}.</h2><p class="say">${g===''?'':ok?`You guessed ${g}, and that is right.`:`You guessed ${g}. Which row did you count differently?`}</p><div id="result">${result(total,d=>d.r!=='M')}</div><div class="row"><button type="button" id="back">Back</button>${j==='full'?'<a id="toall" href="#all" style="color:var(--maroon);font-weight:700;padding:10px 0">Now try it yourself</a>':`<button type="button" id="next" class="go">Try ${J[FOUR[FOUR.indexOf(j)+1]].a}</button>`}</div>`}
- $('panel').innerHTML=h}
+ $('panel').innerHTML=h;
+ const end=st.i===last;$('circles1').innerHTML=venn(done,j,{fill:end,now:x&&st.shown&&kept(x,j)?x:null,label:tell(done)})+(end?'<figcaption>Each name in gold is one row.</figcaption>':'')}
 function next(){const n=items(START).length;fresh=null;
  if(st.i===0){st.i=1;st.shown=false}
  else if(st.i<=n){if(!st.shown){st.shown=true;fresh='line'}else{st.i++;st.shown=false}}
@@ -156,6 +179,7 @@ function drawAll(){
  for(const k of stay)out.delete(k);
  const on=new Set;if(p){if(p.s!==null)on.add('s'+p.s);if(p.o!==null)on.add('o'+p.o)}
  diagram($('d2'),st.ids,{on,out,edit:true,lines:st.hide?[]:all.filter(x=>x.r==='M').map(x=>({s:x.s,o:x.o,on:x===p}))});
+ $('circles').innerHTML=venn(st.hide?[]:all,st.q,{fill:!st.hide,now:p,label:st.hide?'Two circles, student and org. The parts that this query keeps are hidden.':`${tell(all)} This query keeps ${rs.length} of these names.`})+(st.hide?'':'<figcaption>Each name in gold is one row.</figcaption>');
  $('rt').textContent=st.hide?'Result':`Result: ${pl(rs.length)}`;
  $('res').innerHTML=(st.hide?'<p>How many rows will this query return?</p>':rs.length?result(rs,x=>x===p,true):'<p>No rows match this query.</p>')+`<div class="row" style="margin-top:16px"><button type="button" id="hide">${st.hide?'Show the result':'Hide the result'}</button></div>`;
  $('why').innerHTML=fmt(st.hide?'Guess first, then show the result.':!p?(rs.length?'Pick a row number in the result to see where the row came from.':''):p.r==='M'?`${NAMES[p.s]} and ${ORG[p.o]} have the same org_id, ${p.o}.`:p.r==='L'?`${NAMES[p.s]}’s org_id is <i>NULL</i>, so the org_name is <i>NULL</i>.`:`No student has org_id ${p.o}, so the name is <i>NULL</i>.`);
