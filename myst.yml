@@ -8,7 +8,8 @@ site:
   template: book-theme
   title: Datos Base
   options:
+    logo: logo.svg
     logo_text: Datos Base
     folders: true
     style: custom.css
-    favicon: favicon.svg
+    favicon: favicon.ico
