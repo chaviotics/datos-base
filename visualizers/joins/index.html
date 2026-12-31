@@ -88,7 +88,7 @@ td.n{background:var(--light);color:var(--mute)}
 tr.on td.n{background:var(--gold);color:var(--ink);font-weight:700}
 td.n button{width:100%;min-width:44px;min-height:38px;height:100%;padding:0;border:0;border-radius:0;background:none;font-weight:inherit;color:inherit}
 td.n button:focus-visible{outline-offset:-4px}
-select{min-height:34px;padding:0 2px;border:1.5px solid var(--mute);border-radius:4px;background:#fff;font-size:max(16px,1em)}
+select{min-height:34px;padding:0 22px 0 9px;-webkit-appearance:none;appearance:none;border:1.5px solid var(--mute);border-radius:4px;background:#fff;font-size:max(16px,1em)}
 td.sel{padding-inline:4px}
 
 .venn{display:block;width:100%;height:auto;margin-inline:auto}
@@ -100,7 +100,7 @@ td.sel{padding-inline:4px}
 .venn .chip{fill:var(--maroon)}.venn .now{fill:#fff;font-weight:700}
 
 #goals{list-style:none;margin:0;padding:0;display:grid}
-#goals li{padding:14px 18px}
+#goals li{padding:14px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}#goals .i{width:24px;height:24px;margin:0;color:var(--mute)}#goals .ok .i{color:#fff;fill:var(--green)}#goals .ok circle{stroke:var(--green)}#goals span:has(>.sr:only-child){margin:0}
 #goals li+li{border-top:1.5px solid var(--frame)}
 #goals span{display:block;margin-top:4px;color:var(--mute)}
 #goals .ok span{color:var(--green);font-weight:700}
@@ -148,7 +148,7 @@ td.sel{padding-inline:4px}
  .touring #board{padding-bottom:0}.touring .going #ask .row{display:none}
  .touring #top{opacity:1}.touring #top:not(.spot)>div{opacity:.35}.touring.touring #top.spot>div{border-color:var(--maroon);outline:5px solid var(--bright)}
 }
-@media(max-width:480px){.ph{padding-inline:12px}.diag th,.diag td{padding-inline:4px}.diag td.sel{padding-inline:2px}.diag .n{width:20px;padding:0}.diag select{padding:0}#tour{padding:10px 12px}}
+@media(max-width:480px){.ph{padding-inline:12px}.diag th,.diag td{padding-inline:4px}.diag td.sel{padding-inline:2px}.diag .n{width:20px;padding:0}#tour{padding:10px 12px}}
 @media(max-width:375px){.diag .n{display:none}.wrap{padding-inline:8px}}
 @media(min-width:560px) and (max-width:759px),(min-width:560px) and (max-height:480px){nav{order:0;width:auto;display:flex;gap:8px}nav a{padding-inline:16px;font-size:15px}h1{font-size:19px}header .wrap{padding-inline:12px}#help{padding-inline:2px}}
 /* a phone held sideways: tables and buttons at the left, the rest at the right */
@@ -173,6 +173,19 @@ td.sel{padding-inline:4px}
 @media(pointer:coarse) and (min-width:760px){.ph button{min-height:44px}}
 @media(max-width:759px){#joins .row:first-of-type button{flex-direction:column;gap:4px;padding:8px 4px;min-height:58px}#joins p~.row button{padding-inline:8px;gap:8px}#tabs button{padding-inline:8px}}
 @media(max-width:374px){#joins p~.row button{flex-direction:column;gap:4px;padding-block:8px}}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23631020' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 7px center/10px 6px}select.nul{font-style:italic}select option{font-style:normal}
+/* a phone, from Chav's iPhone: Reset and the score use the empty space under org, and the buttons have the names that the challenges use */
+@media(max-width:759px),(max-height:480px){
+ .strip{height:8px!important}
+ .all #ph{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.all #pick{position:relative;padding-top:10px}
+ .all #tables{position:relative}.all #tables .ph{position:absolute;z-index:1;right:12px;bottom:12px;padding:0;min-height:0;border:0;flex-direction:column;align-items:flex-end;gap:4px}.all #tables h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .all #tables #reset{margin:0;min-height:40px;padding:4px 12px;font-size:15px}#won{font-size:15px;gap:4px}#won .cat{margin:0;min-width:0}#won .cat img{width:38px;height:38px}
+ #joins p~.row .long{display:inline;white-space:normal;text-align:left;line-height:1.2}#joins p~.row .short{display:none}#joins p~.row button{justify-content:flex-start;padding:7px 10px}
+ #ask .row #next{flex:1 1 auto}
+ #goals li{gap:10px}
+}
+@media(max-width:480px){select{padding:0 16px 0 6px;background-position:right 5px center}}
+@media(max-width:374px){#joins p~.row .long{text-align:center}#joins p~.row button{justify-content:center;align-items:center;padding-inline:6px}select{padding:0 17px 0 5px;background-position:right 5px center}}
 </style></head><body>
 <div class="strip"></div>
 <header><div class="wrap"><h1>SQL joins</h1><nav aria-label="View"><a id="v-steps" href="#steps">Step by step</a><a id="v-all" href="#all">Try it yourself</a></nav><button type="button" id="help" title="How to use this page"><b aria-hidden="true">?</b><span>Help</span></button></div></header>
@@ -222,13 +235,13 @@ const view=()=>location.hash==='#all'?'all':'steps';
 
 function diagram(el,ids,{on=new Set,out=new Set,lines=[],edit=false}){
  const cls=k=>` class="${on.has(k)?'on ':''}${out.has(k)?'out':''}"`,no=k=>out.has(k)?'<span class="sr">, not in the result</span>':'';
- el.innerHTML='<div><p class="name">student</p><table aria-label="student"><tr><th class="n"></th><th>name</th><th class="c">org_id</th></tr>'+NAMES.map((n,s)=>`<tr data-k="s${s}"${cls('s'+s)}><td class="n">${s+1}${no('s'+s)}</td><td>${n}</td>`+(edit?`<td class="sel c"><select id="sel${s}" data-s="${s}" aria-label="org_id of ${n}">${[null,1,2,3].map(v=>`<option value="${v??''}"${v===ids[s]?' selected':''}>${v??'NULL'}</option>`).join('')}</select></td>`:`<td class="c${ids[s]===null?' nul':''}">${ids[s]??'NULL'}</td>`)+'</tr>').join('')+'</table></div>'
+ el.innerHTML='<div><p class="name">student</p><table aria-label="student"><tr><th class="n"></th><th>name</th><th class="c">org_id</th></tr>'+NAMES.map((n,s)=>`<tr data-k="s${s}"${cls('s'+s)}><td class="n">${s+1}${no('s'+s)}</td><td>${n}</td>`+(edit?`<td class="sel c"><select id="sel${s}"${ids[s]===null?' class="nul"':''} data-s="${s}" aria-label="org_id of ${n}">${[null,1,2,3].map(v=>`<option value="${v??''}"${v===ids[s]?' selected':''}>${v??'NULL'}</option>`).join('')}</select></td>`:`<td class="c${ids[s]===null?' nul':''}">${ids[s]??'NULL'}</td>`)+'</tr>').join('')+'</table></div>'
  +'<div><p class="name">org</p><table aria-label="org"><tr><th class="n"></th><th class="c">org_id</th><th>org_name</th></tr>'+OIDS.map((o,i)=>`<tr data-k="o${o}"${cls('o'+o)}><td class="n">${i+1}${no('o'+o)}</td><td class="c">${o}</td><td>${ORG[o]}</td></tr>`).join('')+'</table></div><svg aria-hidden="true"></svg>';
  el.lines=lines;wires(el)}
 function wires(el){
  const b=el.getBoundingClientRect(),svg=el.querySelector('svg');if(!svg||!b.width)return;
- svg.innerHTML='<defs>'+['line','maroon'].map((c,i)=>`<marker id="${el.id}-${c}" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="${i?18:13}" markerHeight="${i?18:13}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>`).join('')+'</defs>'+[...el.lines].sort((a,c)=>!!a.on-!!c.on).map(l=>{const a=el.querySelector(`[data-k=s${l.s}]`).getBoundingClientRect(),c=el.querySelector(`[data-k=o${l.o}]`).getBoundingClientRect();
-  return `<path pathLength="1" class="${l.on?'on':''}${l.fresh?' new':''}" d="M${a.right-b.left} ${a.top+a.height/2-b.top}L${c.left-b.left-(l.on?12:9)} ${c.top+c.height/2-b.top}" marker-end="url(#${el.id}-${l.on?'maroon':'line'})"/>`}).join('')}
+ svg.innerHTML='<defs>'+['line','maroon'].map((c,i)=>`<marker id="${el.id}-${c}" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="${i?18:13}" markerHeight="${i?18:13}" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>`).join('')+'</defs>'+[...el.lines].sort((a,c)=>!!a.on-!!c.on).map(l=>{const same=el.lines.filter(x=>x.o===l.o).map(x=>x.s).sort((x,y)=>x-y),a=el.querySelector(`[data-k=s${l.s}]`).getBoundingClientRect(),c=el.querySelector(`[data-k=o${l.o}]`).getBoundingClientRect(),n=same.length,dy=n>1?(same.indexOf(l.s)-(n-1)/2)*Math.min(12,(c.height-12)/(n-1)):0; // arrows to the same org end beside each other
+  return `<path pathLength="1" class="${l.on?'on':''}${l.fresh?' new':''}" d="M${a.right-b.left} ${a.top+a.height/2-b.top}L${c.left-b.left-(l.on?12:9)} ${c.top+c.height/2-b.top+dy}" marker-end="url(#${el.id}-${l.on?'maroon':'line'})"/>`}).join('')}
 const cell=(v)=>v===null?'<td class="nul">NULL</td>':`<td>${v}</td>`;
 const result=(rs,on,tap)=>'<table aria-label="Result"><tr><th class="n"></th><th>name</th><th>org_name</th></tr>'+rs.map((x,i)=>`<tr${tap?` data-r="${i}"`:''}${on(x,i)?' class="on"':''}><td class="n">${tap?`<button type="button" id="r${i}" aria-pressed="${!!on(x,i)}" aria-label="Row ${i+1}: where it came from">${i+1}</button>`:i+1}</td>${cell(x.s===null?null:NAMES[x.s])}${cell(x.o===null?null:ORG[x.o])}</tr>`).join('')+'</table>';
 
@@ -304,7 +317,7 @@ function drawAll(){
  const fits=GOALS.map(g=>{const xs=all.filter(x=>kept(x,g[1]));return g[2](xs)?xs:null});
  if(!st.hide)GOALS.forEach((g,i)=>{if(fits[i]&&g[1]===st.q)st.won[i]=fits[i].length?why(fits[i],false):'No row is kept, so 0 rows.'});
  const won=st.won.filter(Boolean).length;$('won').innerHTML=won?cat('yay')+`<span>Solved ${won} of ${GOALS.length}</span>`:'';$('won').classList.toggle('new',won>was);
- $('goals').innerHTML=GOALS.map((g,i)=>`<li${st.won[i]?' class="ok"':''}>${g[0]}${st.won[i]?`<span>Solved. ${st.won[i]}</span>`:`<span>${fits[i]&&!st.hide?`The data is right. Now choose “${J[g[1]].b}”.`:'Not solved yet'}</span>${g[3]?`<details><summary>Hint</summary>${g[3]}</details>`:''}`}</li>`).join('');
+ $('goals').innerHTML=GOALS.map((g,i)=>`<li${st.won[i]?' class="ok"':''}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>${st.won[i]?'<path d="M7.5 12.5l3 3 6-6.5"/>':''}</svg><div>${g[0]}${st.won[i]?`<span>Solved. ${st.won[i]}</span>`:`<span>${fits[i]&&!st.hide?`The data is right. Now choose “${J[g[1]].b}”.`:'<b class="sr">Not solved yet</b>'}</span>${g[3]?`<details><summary>Hint</summary>${g[3]}</details>`:''}`}</div></li>`).join('');
  $('board').classList.remove('going');$('small').hidden=false;tabs(st.hide?'Result':pl(rs.length))}
 // on a phone, the circles, the result and the query share one place, below the tables
 function tabs(n){const A=view()==='all';if(!A&&tab==='sql')tab='venn';$('board').dataset.tab=tab;
